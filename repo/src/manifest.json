@@ -6,6 +6,11 @@
   "name": "Cookie File Manager Dashboard",
   "version": "0.6.0",
   "default_locale": "en",
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "cookie-file-manager-dashboard@local"
+    }
+  },
   "permissions": [
     "cookies",
     "<all_urls>",
