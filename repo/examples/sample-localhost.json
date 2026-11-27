@@ -1,0 +1,14 @@
+[
+  {
+    "Host raw": "http://localhost/",
+    "Name raw": "demo_session",
+    "Path raw": "/",
+    "Content raw": "sample-non-secret-value-123",
+    "Expires raw": "1798242795",
+    "Send for raw": "false",
+    "HTTP only raw": "true",
+    "SameSite raw": "lax",
+    "Store raw": "firefox-default",
+    "First Party Domain": ""
+  }
+]

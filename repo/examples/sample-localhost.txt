@@ -1,0 +1,3 @@
+# Netscape HTTP Cookie File (sample for authorized local testing)
+test.example.com	TRUE	/	FALSE	1798242795	demo_token	sample-non-secret-value-abc
+#HttpOnly_test.example.com	TRUE	/	FALSE	0	demo_http_only	session-sample

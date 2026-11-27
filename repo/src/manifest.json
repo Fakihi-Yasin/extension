@@ -1,0 +1,31 @@
+{
+  "manifest_version": 2,
+  "description": "__MSG_extensionDescription__",
+  "homepage_url": "https://github.com/ysard/cookie-quick-manager",
+  "author": "Ysard",
+  "name": "Cookie File Manager Dashboard",
+  "version": "0.6.0",
+  "default_locale": "en",
+  "permissions": [
+    "cookies",
+    "<all_urls>",
+    "storage",
+    "contextualIdentities",
+    "privacy"
+  ],
+  "browser_action": {
+    "browser_style": true,
+    "default_title": "Cookie File Manager Dashboard",
+    "default_icon": {
+      "48": "icons/icon48.png",
+      "96": "icons/icon96.png"
+    }
+  },
+  "icons": {
+    "48": "icons/icon48.png",
+    "96": "icons/icon96.png"
+  },
+  "background": {
+    "scripts": ["engine/api.js", "background/background.js"]
+  }
+}

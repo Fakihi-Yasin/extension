@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Cookie File Manager Dashboard</title>
+    <link rel="stylesheet" href="css/theme.css">
+</head>
+<body data-theme="dark">
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <img src="../icons/icon48.png" alt="" width="28" height="28">
+                <span>Cookie Files</span>
+            </div>
+
+            <nav class="nav" id="nav">
+                <button class="nav-item is-active" data-view="dashboard">
+                    <span class="nav-ico">▦</span> Dashboard
+                </button>
+                <button class="nav-item" data-view="settings">
+                    <span class="nav-ico">⚙</span> Settings
+                </button>
+            </nav>
+
+            <div class="sidebar-section">
+                <div class="sidebar-label">Import</div>
+                <button class="btn btn-primary btn-block" id="import-files-btn">Import files…</button>
+                <button class="btn btn-block" id="import-dir-btn">Import folder…</button>
+                <input type="file" id="file-input" accept=".json,.txt,application/json,text/plain" multiple hidden>
+                <input type="file" id="dir-input" webkitdirectory directory multiple hidden>
+            </div>
+
+            <div class="sidebar-section sidebar-foot">
+                <button class="btn btn-block" id="theme-toggle">Toggle theme</button>
+                <button class="btn btn-block" id="export-meta-btn">Export review metadata</button>
+                <p class="muted tiny">Cookie values stay on this device and are never exported or logged.</p>
+            </div>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <!-- DASHBOARD VIEW -->
+            <section class="view" id="view-dashboard">
+                <header class="page-head">
+                    <h1>Cookie file library</h1>
+                    <div class="progress-wrap">
+                        <div class="progress-meta">
+                            <span>Review progress</span>
+                            <span id="progress-pct">0%</span>
+                        </div>
+                        <div class="progress"><div class="progress-bar" id="progress-bar"></div></div>
+                    </div>
+                </header>
+
+                <div class="stats-grid" id="stats-grid"><!-- stat cards injected --></div>
+
+                <div class="work-area">
+                    <!-- Library table -->
+                    <div class="panel library-panel">
+                        <div class="toolbar">
+                            <input type="search" id="search-input" class="search" placeholder="Search files, formats, domains…  (Ctrl+F)">
+                            <select id="status-filter" class="select" title="Filter by status"></select>
+                            <select id="sort-select" class="select" title="Sort">
+                                <option value="order:1">Import order</option>
+                                <option value="name:1">Name A→Z</option>
+                                <option value="name:-1">Name Z→A</option>
+                                <option value="cookies:-1">Cookies (most)</option>
+                                <option value="cookies:1">Cookies (fewest)</option>
+                                <option value="status:1">Status</option>
+                                <option value="updated:-1">Recently updated</option>
+                            </select>
+                        </div>
+                        <div class="table-scroll">
+                            <table class="file-table">
+                                <thead>
+                                    <tr>
+                                        <th>#</th><th>Name</th><th>Format</th>
+                                        <th>Cookies</th><th>Domains</th><th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="file-tbody"></tbody>
+                            </table>
+                            <div class="empty-state" id="empty-state">
+                                <p>No cookie files yet.</p>
+                                <p class="muted">Import files or a folder to build your review library.</p>
+                            </div>
+                        </div>
+                        <div class="table-foot">
+                            <span id="file-count" class="muted tiny"></span>
+                        </div>
+                    </div>
+
+                    <!-- Selected file detail -->
+                    <div class="panel detail-panel" id="detail-panel">
+                        <div class="detail-empty" id="detail-empty">
+                            <p class="muted">Select a file to review its details.</p>
+                        </div>
+                        <div class="detail-body" id="detail-body" hidden>
+                            <div class="detail-head">
+                                <input type="text" id="detail-name" class="detail-name" title="Rename file">
+                                <span class="pos-indicator" id="pos-indicator"></span>
+                            </div>
+
+                            <div class="nav-controls" id="nav-controls">
+                                <button class="btn" data-nav="first" title="First (Home)">⏮ First</button>
+                                <button class="btn" data-nav="prev" title="Previous (←)">◀ Prev</button>
+                                <button class="btn" data-nav="next" title="Next (→)">Next ▶</button>
+                                <button class="btn" data-nav="last" title="Last (End)">Last ⏭</button>
+                                <button class="btn" data-nav="goto" title="Go to file (G)">Go to…</button>
+                                <button class="btn" data-nav="skip" title="Skip (S)">Skip ⤼</button>
+                            </div>
+
+                            <div class="apply-row">
+                                <label class="field-inline">
+                                    <span>Container / store</span>
+                                    <select id="store-select" class="select"></select>
+                                </label>
+                                <button class="btn btn-primary" id="apply-btn" title="Apply to authorized test site">▶ Apply to test site</button>
+                                <button class="btn" id="reload-btn" title="Reload test page">⟳ Reload test page</button>
+                            </div>
+                            <p class="apply-note muted tiny" id="apply-note"></p>
+
+                            <div class="file-info">
+                                <h3>File information</h3>
+                                <dl class="info-grid" id="info-grid"></dl>
+                            </div>
+
+                            <div class="status-section">
+                                <h3>Status</h3>
+                                <div class="status-buttons" id="status-buttons"></div>
+                            </div>
+
+                            <div class="notes-section">
+                                <h3>Notes</h3>
+                                <textarea id="notes-editor" class="notes" rows="4" placeholder="Review notes for this file…"></textarea>
+                                <span class="save-hint muted tiny" id="notes-saved"></span>
+                            </div>
+
+                            <div class="danger">
+                                <button class="btn btn-danger-ghost" id="remove-file-btn">Remove from library</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SETTINGS VIEW -->
+            <section class="view" id="view-settings" hidden>
+                <header class="page-head"><h1>Settings</h1></header>
+
+                <div class="panel settings-panel">
+                    <h2>Authorized test domains</h2>
+                    <p class="muted">Applying a cookie file writes cookies into your browser. Only domains on
+                    this allowlist (and their subdomains) are permitted. Off-list files are hard-blocked unless
+                    you explicitly override at apply time.</p>
+                    <textarea id="allowlist-editor" class="allowlist" rows="5"
+                        placeholder="One domain per line, e.g.&#10;localhost&#10;test.example.com&#10;staging.myapp.dev"></textarea>
+                    <label class="checkbox">
+                        <input type="checkbox" id="override-default">
+                        Allow override prompt when a file contains off-list domains
+                    </label>
+                    <div><button class="btn btn-primary" id="save-allowlist-btn">Save allowlist</button>
+                        <span class="muted tiny" id="allowlist-saved"></span></div>
+                </div>
+
+                <div class="panel settings-panel">
+                    <h2>Statuses</h2>
+                    <p class="muted">Recolor any status; add, rename or delete your own custom statuses.</p>
+                    <div id="status-manager" class="status-manager"></div>
+                    <div class="add-status">
+                        <input type="text" id="new-status-label" class="search" placeholder="New status name">
+                        <input type="color" id="new-status-color" value="#00b3a4">
+                        <button class="btn btn-primary" id="add-status-btn">Add status</button>
+                    </div>
+                </div>
+
+                <div class="panel settings-panel">
+                    <h2>Keyboard shortcuts</h2>
+                    <ul class="shortcut-list">
+                        <li><kbd>←</kbd> Previous file</li>
+                        <li><kbd>→</kbd> Next file</li>
+                        <li><kbd>Home</kbd> / <kbd>End</kbd> First / Last</li>
+                        <li><kbd>G</kbd> Go to file &nbsp; <kbd>S</kbd> Skip</li>
+                        <li><kbd>Ctrl</kbd>+<kbd>F</kbd> Search</li>
+                        <li><kbd>1</kbd>–<kbd>9</kbd> Assign status (configurable below)</li>
+                    </ul>
+                    <p class="muted">Number-key → status mapping:</p>
+                    <div id="shortcut-map" class="shortcut-map"></div>
+                    <p class="muted tiny">Shortcuts are ignored while typing in a text field.</p>
+                </div>
+
+                <div class="panel settings-panel">
+                    <h2>Library</h2>
+                    <button class="btn btn-danger-ghost" id="clear-library-btn">Clear entire library…</button>
+                    <p class="muted tiny">Permanently deletes all imported files, parsed cookies, statuses selections and notes from this device.</p>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- lightweight modal/toast host -->
+    <div class="toast-host" id="toast-host"></div>
+    <div class="modal-host" id="modal-host" hidden></div>
+
+    <!-- Engine (classic script -> window.vAPI). Must load before modules. -->
+    <script src="../engine/api.js"></script>
+    <script type="module" src="js/main.js"></script>
+</body>
+</html>
