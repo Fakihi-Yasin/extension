@@ -10,6 +10,12 @@
 import { parseCookieFile } from "../../../engine/parsers.js";
 import { uuid, sha256 } from "../store/db.js";
 import { DEFAULT_STATUS_ID } from "./statuses.js";
+import { unzipEntries } from "../util/unzip.js";
+
+/** A ZIP inner file is kept only if it looks like a cookie file. */
+function looksLikeCookieFile(name) {
+    return /\.(json|txt)$/i.test(name) || /cookies/i.test(name);
+}
 
 /**
  * Read a FileList (or array of File) into {name,type,content} entries.
@@ -19,6 +25,22 @@ export async function readFileEntries(fileList) {
     const files = Array.from(fileList || []);
     const entries = [];
     for (const file of files) {
+        // ZIP archive: expand it in-browser. This is how "folder import" works
+        // on platforms without a folder picker (e.g. Firefox for Android).
+        const isZip = /\.zip$/i.test(file.name) ||
+            /zip/i.test(file.type || "");
+        if (isZip) {
+            let inner;
+            try {
+                inner = await unzipEntries(await file.arrayBuffer());
+            } catch (err) {
+                throw new Error(`Could not read ZIP "${file.name}": ${err && err.message}`);
+            }
+            for (const e of inner) {
+                if (looksLikeCookieFile(e.name)) entries.push(e);
+            }
+            continue;
+        }
         // Directory imports expose a relative path; keep just the leaf name.
         const relPath = file.webkitRelativePath || file.name;
         const content = await file.text();

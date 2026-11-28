@@ -440,8 +440,10 @@ function wireChrome(app) {
 
     $("#import-files-btn").addEventListener("click", () => $("#file-input").click());
     $("#import-dir-btn").addEventListener("click", () => $("#dir-input").click());
+    $("#import-zip-btn").addEventListener("click", () => $("#zip-input").click());
     $("#file-input").addEventListener("change", (e) => { app.importFiles(e.target.files); e.target.value = ""; });
     $("#dir-input").addEventListener("change", (e) => { app.importFiles(e.target.files); e.target.value = ""; });
+    $("#zip-input").addEventListener("change", (e) => { app.importFiles(e.target.files); e.target.value = ""; });
 }
 
 function escapeHtml(s) {

@@ -1,3 +1,4 @@
+
 {
   "manifest_version": 2,
   "description": "__MSG_extensionDescription__",
@@ -8,8 +9,12 @@
   "default_locale": "en",
   "browser_specific_settings": {
     "gecko": {
-      "id": "cookie-file-manager-dashboard@local"
-    }
+      "id": "cookie-file-manager-dashboard@local",
+      "data_collection_permissions": {
+        "required": ["none"]
+      }
+    },
+    "gecko_android": {}
   },
   "permissions": [
     "cookies",
